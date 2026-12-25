@@ -33,6 +33,15 @@ jobs:
       - name: Prepare GitHub Actions config
         run: cp data/config.github.json data/config.json
 
+      - name: Restore WeChat session
+        env:
+          WECHAT_SESSION_B64: ${{ secrets.WECHAT_SESSION_B64 }}
+        run: |
+          if [ -n "$WECHAT_SESSION_B64" ]; then
+            mkdir -p data
+            printf '%s' "$WECHAT_SESSION_B64" | base64 -d > data/wechat_session.json
+          fi
+
       - name: Run Horizon
         env:
           # Map secrets to environment variables expected by config.json

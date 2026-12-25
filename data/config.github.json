@@ -213,7 +213,7 @@
     "headers": ""
   },
   "wechat": {
-    "enabled": false,
+    "enabled": true,
     "languages": [
       "zh"
     ],
